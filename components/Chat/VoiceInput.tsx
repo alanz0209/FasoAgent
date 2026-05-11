@@ -96,21 +96,32 @@ const VoiceInput: React.FC<VoiceInputProps> = ({ onTranscript, disabled }) => {
   if (!recognition && isSupported && isSecureContext) return null;
 
   return (
-    <button
-      onClick={toggleListening}
-      disabled={disabled}
-      className={`p-2 rounded-full transition-all ${
-        isListening 
-          ? 'bg-red-100 text-[#EF3340] animate-pulse shadow-inner' 
-          : 'bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-800'
-      } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
-      title={isListening ? "Arrêter l'écoute" : "Dictée vocale"}
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-      </svg>
-    </button>
+    <div className="relative">
+      <button
+        onClick={toggleListening}
+        disabled={disabled}
+        className={`p-2.5 rounded-xl transition-all flex items-center gap-2 ${
+          isListening 
+            ? 'bg-[#EF3340] text-white animate-pulse shadow-lg scale-110' 
+            : 'bg-white/50 backdrop-blur-sm text-gray-500 hover:bg-gray-100 hover:text-gray-800 border border-gray-100'
+        } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        title={isListening ? "Arrêter l'écoute" : "Dictée vocale (Français, Mooré, Dioula...)"}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+        </svg>
+        {isListening && <span className="text-[10px] font-bold uppercase tracking-widest hidden md:inline">Écoute...</span>}
+      </button>
+      
+      {!isListening && (
+        <div className="absolute -top-1 -right-1 flex gap-0.5">
+           <div className="w-1.5 h-1.5 bg-[#EF3340] rounded-full border border-white"></div>
+           <div className="w-1.5 h-1.5 bg-[#009E60] rounded-full border border-white"></div>
+        </div>
+      )}
+    </div>
   );
 };
 
 export default VoiceInput;
+

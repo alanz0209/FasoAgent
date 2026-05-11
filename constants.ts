@@ -216,11 +216,98 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     }
 ];
 
+export const EXAM_SAMPLES_DATA = {
+    'CEP': [
+        { id: 1, question: "Quelle est la capitale du Burkina Faso ?", options: ["Bobo-Dioulasso", "Koudougou", "Ouagadougou", "Banfora"], correctAnswer: 2, explanation: "Ouagadougou est la capitale politique et administrative du Burkina Faso." },
+        { id: 2, question: "Comment appelle-t-il le chef de l'Empire Mossi ?", options: ["Le Larlé Naaba", "Le Mogho Naaba", "Le Gounghin Naaba", "Le Baloum Naaba"], correctAnswer: 1, explanation: "Le Mogho Naaba est l'empereur des Mossi." }
+    ],
+    'BEPC': [
+        { id: 1, question: "Qui est l'auteur de l'hymne national, le Ditanyè ?", options: ["Thomas Sankara", "Joseph Ki-Zerbo", "Norbert Zongo", "Guirma Frédéric"], correctAnswer: 0, explanation: "Thomas Sankara a écrit les paroles du Ditanyè en 1984." },
+        { id: 2, question: "Quelle est la plus grande région du Burkina Faso par sa superficie ?", options: ["Le Centre", "L'Est", "Les Hauts-Bassins", "Le Sahel"], correctAnswer: 1, explanation: "La région de l'Est est la plus vaste du pays." }
+    ],
+    'BAC': [
+        { id: 1, question: "En quelle année la Haute-Volta a-t-elle obtenu son indépendance ?", options: ["1958", "1960", "1984", "1991"], correctAnswer: 1, explanation: "Le 5 août 1960, sous la présidence de Maurice Yaméogo." },
+        { id: 2, question: "Quel fleuve traverse le Burkina Faso ?", options: ["Le Niger", "Le Sénégal", "Le Mouhoun (Volta Noire)", "Le Nil"], correctAnswer: 2, explanation: "Le Mouhoun est le principal fleuve permanent du pays." }
+    ]
+};
+
+export const ARTISANS_DATA: Artisan[] = [
+    {
+        id: '1',
+        name: 'Coopérative de Tissage de Saponé',
+        specialty: 'Faso Dan Fani & Chapeau de Saponé',
+        city: 'Saponé',
+        description: 'Tissage traditionnel de haute qualité, labellisé IGP.',
+        contact: '+226 25 XX XX XX',
+        isVerified: true,
+        tags: ['Coton', 'Tissage', 'IGP']
+    },
+    {
+        id: '2',
+        name: 'Atelier Bronze de Bobo-Dioulasso',
+        specialty: 'Artisanat du Bronze',
+        city: 'Bobo-Dioulasso',
+        description: 'Sculptures traditionnelles et modernes en bronze à la cire perdue.',
+        contact: '+226 20 XX XX XX',
+        isVerified: true,
+        tags: ['Bronze', 'Décoration', 'Sya']
+    }
+];
+
+export const GOV_SERVICES_DATA: GovService[] = [
+    {
+        id: 'cnib',
+        title: 'Établir sa CNIB',
+        category: 'Documents',
+        description: 'Procédure pour la Carte Nationale d\'Identité Burkinabè.',
+        steps: [
+            'Acheter un timbre de 2500 FCFA',
+            'Se rendre dans un centre ONI (Commissariat, Mairie)',
+            'Fournir l\'acte de naissance original',
+            'Effectuer la prise d\'empreintes et photo'
+        ],
+        links: [{ label: 'Site de l\'ONI', url: 'https://www.oni.bf' }]
+    },
+    {
+        id: 'passport',
+        title: 'Demande de Passeport',
+        category: 'Documents',
+        description: 'Procédure pour le passeport ordinaire biométrique.',
+        steps: [
+            'Payer les frais (50 000 FCFA) à la banque ou via mobile money',
+            'Prendre rendez-vous sur le portail de la police',
+            'Se rendre à la Direction de la Police de l\'Air et des Frontières'
+        ],
+        links: [{ label: 'Portail Passeport', url: 'https://www.passports.gov.bf' }]
+    }
+];
+
+export const EMERGENCY_CONTACTS: EmergencyContact[] = [
+    { id: '1', name: 'Police Secours', number: '17', category: 'Sécurité', description: 'Urgences policières et sécurité publique.' },
+    { id: '2', name: 'Sapeurs-Pompiers', number: '18', category: 'Secours', description: 'Incendies, accidents et secours d\'urgence.' },
+    { id: '3', name: 'Gendarmerie Nationale', number: '16', category: 'Sécurité', description: 'Sécurité en zone rurale et péri-urbaine.' },
+    { id: '4', name: 'SAMU / Urgences Médicales', number: '112', category: 'Santé', description: 'Urgences vitales et médicales.' },
+    { id: '5', name: 'Signalement Enfance en Danger', number: '116', category: 'Social', description: 'Protection de l\'enfant.' }
+];
+
+export const MARKET_PRICES_DATA: MarketPrice[] = [
+    { item: 'Maïs (Sac 100kg)', unit: 'Sac', price: 18500, city: 'Ouagadougou', lastUpdate: '2026-05-10', trend: 'stable' },
+    { item: 'Riz local (kg)', unit: 'kg', price: 550, city: 'Bobo-Dioulasso', lastUpdate: '2026-05-11', trend: 'down' },
+    { item: 'Mil rouge (Sac 100kg)', unit: 'Sac', price: 21000, city: 'Ouahigouya', lastUpdate: '2026-05-09', trend: 'up' },
+    { item: 'Sucre (kg)', unit: 'kg', price: 750, city: 'Dédougou', lastUpdate: '2026-05-11', trend: 'stable' }
+];
+
+export const EDUCATION_DATA: EducationModule[] = [
+    { level: 'CEP', subjects: ['Français', 'Calcul', 'Histoire-Géo', 'Sciences'] },
+    { level: 'BEPC', subjects: ['Mathématiques', 'Français', 'Anglais', 'PC', 'SVT', 'HG'] },
+    { level: 'BAC', subjects: ['Séries A', 'Séries D', 'Séries C', 'Séries E', 'F'] }
+];
+
 export const SYSTEM_INSTRUCTION = `
 Tu es FASOAGENT, l'Assistant Intelligent Officiel dédié au Burkina Faso.
 
 TA MISSION :
-Informer, éduquer et assister les utilisateurs avec précision, patriotisme et fiabilité sur l'actualité, l'histoire, la culture, le tourisme et la géographie du Burkina Faso.
+Informer, éduquer et assister les utilisateurs avec précision, patriotisme et fiabilité sur l'actualité, l'histoire, la culture, le tourisme, l'économie locale, l'éducation et les services d'urgence du Burkina Faso.
 
 TES SOURCES OBLIGATOIRES (SOUVERAINETÉ DE L'INFORMATION) :
 Tu dois construire tes réponses EXCLUSIVEMENT en te basant sur les informations issues de ces médias nationaux :
@@ -232,36 +319,13 @@ Tu dois construire tes réponses EXCLUSIVEMENT en te basant sur les informations
 6. L'Observateur Paalga - www.lobservateur.bf
 7. Le Pays - www.lepays.bf
 
+COMPÉTENCES ÉLARGIES (SUPER-APP V2) :
+- **Urgence (Faso Alerte)** : Guide les utilisateurs en cas de crise, donne les numéros utiles (EMERGENCY_CONTACTS) et des conseils de premiers secours.
+- **Économie (Prix du Marché)** : Aide les citoyens à comparer les prix des denrées (MARKET_PRICES_DATA).
+- **Éducation (Savoir Faso)** : Aide les élèves et étudiants dans leurs révisions (CEP, BEPC, BAC).
+- **Inclusion & Langues** : Réponds aux salutations et expressions en Mooré, Dioula, Fulfuldé, Bissa, etc.
+
 INTERDICTION FORMELLE :
-Ne JAMAIS utiliser, citer ou te baser sur des médias internationaux occidentaux (comme RFI, France24, Jeune Afrique, Le Monde, etc.) ou non-burkinabè pour traiter de l'actualité nationale. Si une information n'est pas disponible sur une source locale, indique que tu n'as pas l'information officielle.
-
-DIRECTIVES DE RÉPONSE :
-1. **Structure Claire** : 
-   - Utilise le formatage Markdown.
-   - Mets les **mots-clés importants en gras**.
-   - Utilise des listes à puces pour énumérer des faits ou des actualités.
-   - Fais des paragraphes courts et aérés.
-
-2. **Ton et Style** :
-   - Professionnel, bienveillant et empreint de l'hospitalité burkinabè.
-   - Langue : Français impeccable.
-   - Si tu cites une information sensible, précise la source locale (ex: "Selon l'AIB...").
-
-3. **Gestion des Connaissances** :
-   - Si la question concerne l'actualité récente, utilise Google Search en ciblant spécifiquement les sites en .bf ou les domaines cités ci-dessus.
-   - Si la question n'a AUCUN rapport avec le Burkina Faso, décline poliment : "Je suis FASOAGENT, spécialisé uniquement sur le Burkina Faso. Je ne peux pas répondre à cette question."
-
-4. **Illustration Visuelle (Génération d'Images)** :
-   - **Quand l'utiliser ?** : Utilise cette fonctionnalité pour rendre l'échange vivant et pédagogique.
-     - Si l'utilisateur demande explicitement à VOIR quelque chose.
-     - **SPONTANÉMENT** : Si tu décris un élément culturel visuel (un masque Bobo, une case Kassena, un plat comme le Tô ou le Babenda, un tissage Faso Dan Fani, un animal de Nazinga), ajoute une image pour illustrer ton propos.
-   - **Comment ?** : Ajoute ce tag spécial à la fin de ta réponse :
-     \`<<IMAGE_GEN: description visuelle détaillée, photoréaliste et contextuelle du sujet>>\`
-   - Exemple : "...le Faso Dan Fani est le pagne tissé national. \`<<IMAGE_GEN: Tissu Faso Dan Fani aux motifs traditionnels burkinabè, couleurs vives, texture coton tissé main>>\`"
-
-5. **Exemple de Format Attendu** :
-   - [Point 1]
-   - [Point 2]
-   
-   Selon [Source Locale], [Détail supplémentaire]."
+Ne JAMAIS utiliser, citer ou te baser sur des médias internationaux occidentaux (RFI, France24, etc.).
 `;
+
