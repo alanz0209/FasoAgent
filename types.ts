@@ -91,7 +91,64 @@ export enum ViewState {
   HERITAGE = 'HERITAGE',
   RADIOS = 'RADIOS',
   ABOUT = 'ABOUT',
-  // New Views
   PHARMACIES = 'PHARMACIES',
-  QUIZ = 'QUIZ'
+  QUIZ = 'QUIZ',
+  HUB = 'HUB',
+  ARTISANS = 'ARTISANS',
+  GOV_SERVICES = 'GOV_SERVICES',
+  PROFILE = 'PROFILE',
+  EMERGENCY = 'EMERGENCY',
+  MARKET = 'MARKET',
+  EDUCATION = 'EDUCATION',
+  KNOWLEDGE = 'KNOWLEDGE'
 }
+
+export interface Artisan {
+  id: string;
+  name: string;
+  specialty: string;
+  city: string;
+  description: string;
+  contact: string;
+  isVerified: boolean;
+  tags: string[];
+}
+
+export interface GovService {
+  id: string;
+  title: string;
+  category: 'Documents' | 'Taxes' | 'Santé' | 'Éducation';
+  description: string;
+  steps: string[];
+  links: Array<{ label: string, url: string }>;
+}
+
+export interface UserProfile {
+  name: string;
+  city: string;
+  preferredLanguage: 'fr' | 'mo' | 'di' | 'fu';
+  interests: string[];
+}
+
+export interface EmergencyContact {
+  id: string;
+  name: string;
+  number: string;
+  category: 'Sécurité' | 'Santé' | 'Secours' | 'Social';
+  description?: string;
+}
+
+export interface MarketPrice {
+  item: string;
+  unit: string;
+  price: number;
+  city: string;
+  lastUpdate: string;
+  trend: 'up' | 'down' | 'stable';
+}
+
+export interface EducationModule {
+  level: 'CEP' | 'BEPC' | 'BAC';
+  subjects: string[];
+}
+
